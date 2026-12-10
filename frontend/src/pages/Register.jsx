@@ -30,7 +30,7 @@ const Register = () => {
 
     try {
       const response = await fetch(
-        "http://https://glow-and-grace-api.onrender.com/api/auth/register",
+        "https://glow-and-grace-api.onrender.com/api/auth/register",
         {
           method: "POST",
           headers: {

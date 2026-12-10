@@ -62,7 +62,7 @@ const Checkout = () => {
       }
 
       const response = await fetch(
-        "http://https://glow-and-grace-api.onrender.com/api/orders",
+        "https://glow-and-grace-api.onrender.com/api/orders",
         {
           method: "POST",
           headers: {

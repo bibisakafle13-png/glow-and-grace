@@ -34,8 +34,8 @@ const Admin = () => {
 
     try {
       const url = editingId
-        ? `http://https://glow-and-grace-api.onrender.com/api/products/${editingId}`
-        : "http://https://glow-and-grace-api.onrender.com/api/products"
+        ? `https://glow-and-grace-api.onrender.com/api/products/${editingId}`
+        : "https://glow-and-grace-api.onrender.com/api/products"
 
       const response = await fetch(url, {
         method: editingId ? "PUT" : "POST",
@@ -105,7 +105,7 @@ const Admin = () => {
 
     try {
       const response = await fetch(
-        `http://https://glow-and-grace-api.onrender.com/api/products/${id}`,
+        `https://glow-and-grace-api.onrender.com/api/products/${id}`,
         { method: "DELETE" }
       )
 
@@ -127,7 +127,7 @@ const Admin = () => {
   const handleUpdateOrderStatus = async (orderId, newStatus) => {
     try {
       const response = await fetch(
-        `http://https://glow-and-grace-api.onrender.com/api/orders/${orderId}`,
+        `https://glow-and-grace-api.onrender.com/api/orders/${orderId}`,
         {
           method: "PUT",
           headers: {
@@ -178,7 +178,7 @@ const Admin = () => {
     const fetchOrders = async () => {
       try {
         const response = await fetch(
-          "http://https://glow-and-grace-api.onrender.com/api/orders"
+          "https://glow-and-grace-api.onrender.com/api/orders"
         )
 
         if (!response.ok) {

@@ -17,7 +17,7 @@ const MyOrders = () => {
         }
 
         const response = await fetch(
-          "http://https://glow-and-grace-api.onrender.com/api/orders/my-orders",
+          "https://glow-and-grace-api.onrender.com/api/orders/my-orders",
           {
             headers: {
               Authorization: `Bearer ${token}`,

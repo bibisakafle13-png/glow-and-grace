@@ -35,7 +35,7 @@ const BeautyAssistant = () => {
 
     try {
       const response = await fetch(
-        "http://https://glow-and-grace-api.onrender.com/api/ai/chat",
+        "https://glow-and-grace-api.onrender.com/api/ai/chat",
         {
           method: "POST",
           headers: {
