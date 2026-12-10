@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:5000/api/products"
+const API_URL = "https://glow-and-grace-api.onrender.com/api/products"
 
 // Get all products from the backend
 export const getProducts = async () => {

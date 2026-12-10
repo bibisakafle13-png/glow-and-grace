@@ -5,7 +5,7 @@ function BackendTest() {
   const [message, setMessage] = useState("Connecting to backend...")
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/test")
+    fetch("http://https://glow-and-grace-api.onrender.com/api/test")
       .then((response) => response.json())
       .then((data) => {
         setMessage(data.message)

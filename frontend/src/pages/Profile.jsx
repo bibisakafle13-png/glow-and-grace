@@ -32,7 +32,7 @@ const Profile = () => {
       const token = localStorage.getItem("token")
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/profile",
+        "http://https://glow-and-grace-api.onrender.com/api/auth/profile",
         {
           method: "PUT",
           headers: {
