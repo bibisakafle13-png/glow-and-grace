@@ -2,6 +2,8 @@
 import { useState } from "react"
 import { useCart } from "../context/CartContext"
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000"
+
 const BeautyAssistant = () => {
   const { addToCart } = useCart()
 
@@ -34,18 +36,15 @@ const BeautyAssistant = () => {
     setLoading(true)
 
     try {
-      const response = await fetch(
-        "https://glow-and-grace-api.onrender.com/api/ai/chat",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            message: userMessage,
-          }),
-        }
-      )
+      const response = await fetch(`${API_URL}/api/ai/chat`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          message: userMessage,
+        }),
+      })
 
       const data = await response.json()
 
@@ -89,7 +88,6 @@ const BeautyAssistant = () => {
     <div className="fixed bottom-6 right-6 z-50">
       {isOpen && (
         <div className="mb-4 w-[340px] max-w-[calc(100vw-32px)] h-[450px] bg-white rounded-2xl shadow-2xl border border-pink-200 flex flex-col overflow-hidden">
-
           <div className="bg-pink-600 text-white p-4 flex justify-between items-center">
             <div>
               <h2 className="font-bold text-lg">
@@ -110,7 +108,6 @@ const BeautyAssistant = () => {
           </div>
 
           <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-pink-50">
-
             {messages.map((item, index) => (
               <div
                 key={index}
@@ -141,7 +138,6 @@ const BeautyAssistant = () => {
                           className="bg-white border border-pink-200 rounded-xl p-3 shadow-sm"
                         >
                           <div className="flex gap-3 items-center">
-
                             <img
                               src={product.image}
                               alt={product.name}
@@ -154,7 +150,10 @@ const BeautyAssistant = () => {
                               </h3>
 
                               <p className="text-pink-600 font-bold text-sm">
-                                ${Number(product.price).toFixed(2)}
+                                Rs. {Number(product.price).toLocaleString("en-IN", {
+                                  minimumFractionDigits: 2,
+                                  maximumFractionDigits: 2,
+                                })}
                               </p>
 
                               <p className="text-xs text-gray-500">

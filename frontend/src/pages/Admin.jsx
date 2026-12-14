@@ -4,6 +4,8 @@ import Navbar from "../components/Navbar"
 import Footer from "../components/Footer"
 import { getProducts } from "../services/productService"
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000"
+
 const Admin = () => {
   const [products, setProducts] = useState([])
   const [loading, setLoading] = useState(true)
@@ -34,8 +36,8 @@ const Admin = () => {
 
     try {
       const url = editingId
-        ? `https://glow-and-grace-api.onrender.com/api/products/${editingId}`
-        : "https://glow-and-grace-api.onrender.com/api/products"
+        ? `${API_URL}/api/products/${editingId}`
+        : `${API_URL}/api/products`
 
       const response = await fetch(url, {
         method: editingId ? "PUT" : "POST",
@@ -105,7 +107,7 @@ const Admin = () => {
 
     try {
       const response = await fetch(
-        `https://glow-and-grace-api.onrender.com/api/products/${id}`,
+        `${API_URL}/api/products/${id}`,
         { method: "DELETE" }
       )
 
@@ -127,7 +129,7 @@ const Admin = () => {
   const handleUpdateOrderStatus = async (orderId, newStatus) => {
     try {
       const response = await fetch(
-        `https://glow-and-grace-api.onrender.com/api/orders/${orderId}`,
+        `${API_URL}/api/orders/${orderId}`,
         {
           method: "PUT",
           headers: {
@@ -177,9 +179,7 @@ const Admin = () => {
   useEffect(() => {
     const fetchOrders = async () => {
       try {
-        const response = await fetch(
-          "https://glow-and-grace-api.onrender.com/api/orders"
-        )
+        const response = await fetch(`${API_URL}/api/orders`)
 
         if (!response.ok) {
           throw new Error("Failed to load orders")
@@ -202,7 +202,6 @@ const Admin = () => {
       <Navbar />
 
       <div className="max-w-6xl mx-auto px-6 py-12">
-
         <h1 className="text-3xl font-bold text-pink-700 mb-2">
           Glow & Grace Admin Dashboard
         </h1>
@@ -213,7 +212,6 @@ const Admin = () => {
 
         {/* PRODUCTS SECTION */}
         <div className="bg-white rounded-xl shadow p-6">
-
           <div className="flex justify-between items-center mb-4 gap-3">
             <h2 className="text-xl font-semibold">
               All Products ({products.length})
@@ -269,7 +267,7 @@ const Admin = () => {
 
               <input
                 type="number"
-                placeholder="Price"
+                placeholder="Price (NPR)"
                 value={formData.price}
                 onChange={(e) =>
                   setFormData({
@@ -283,7 +281,7 @@ const Admin = () => {
 
               <input
                 type="number"
-                placeholder="Old Price"
+                placeholder="Old Price (NPR)"
                 value={formData.oldPrice}
                 onChange={(e) =>
                   setFormData({
@@ -371,19 +369,17 @@ const Admin = () => {
                     {product.name}
                   </h3>
 
-                  
-<p className="text-gray-500">
-  {product.category}
-</p>
+                  <p className="text-gray-500">
+                    {product.category}
+                  </p>
 
-<p className="text-pink-600 font-medium">
-  Rs. {product.price}
-</p>
+                  <p className="text-pink-600 font-medium">
+                    Rs. {product.price}
+                  </p>
 
-<p className="text-sm text-gray-600">
-  Stock: {product.stock} items
-</p>
-
+                  <p className="text-sm text-gray-600">
+                    Stock: {product.stock} items
+                  </p>
                 </div>
 
                 <button
@@ -409,14 +405,11 @@ const Admin = () => {
 
         {/* CUSTOMER ORDERS SECTION */}
         <div className="bg-white rounded-xl shadow p-6 mt-8">
-
           <h2 className="text-2xl font-bold text-pink-700 mb-6">
             Customer Orders ({orders.length})
           </h2>
 
-          {ordersLoading && (
-            <p>Loading orders...</p>
-          )}
+          {ordersLoading && <p>Loading orders...</p>}
 
           {ordersError && (
             <p className="text-red-500">{ordersError}</p>
@@ -437,23 +430,14 @@ const Admin = () => {
                 className="border rounded-xl p-5 mb-5"
               >
                 <div className="flex flex-wrap justify-between gap-3 mb-4">
-
                   <div>
                     <h3 className="font-bold text-lg">
                       {order.customerName}
                     </h3>
 
-                    <p className="text-gray-500">
-                      {order.email}
-                    </p>
-
-                    <p className="text-gray-500">
-                      {order.phone}
-                    </p>
-
-                    <p className="text-gray-500">
-                      {order.address}
-                    </p>
+                    <p className="text-gray-500">{order.email}</p>
+                    <p className="text-gray-500">{order.phone}</p>
+                    <p className="text-gray-500">{order.address}</p>
                   </div>
 
                   <div>
@@ -471,7 +455,7 @@ const Admin = () => {
                   Products:
                 </h4>
 
-                {order.items.map((item, index) => (
+                {(order.items || []).map((item, index) => (
                   <div
                     key={index}
                     className="flex justify-between border-b py-2 gap-3"
@@ -494,9 +478,14 @@ const Admin = () => {
                   </span>
                 </div>
 
-                <p className="text-sm text-gray-500 mt-2">
-                  Payment: {order.paymentMethod}
-                </p>
+                <div className="text-sm text-gray-600 mt-2 space-y-1">
+                  <p>
+                    Payment Method: {order.paymentMethod || "Cash on Delivery"}
+                  </p>
+                  <p>
+                    Payment Status: {order.paymentStatus || "Not Required"}
+                  </p>
+                </div>
 
                 <div className="mt-4">
                   <label className="block font-semibold mb-2">
@@ -520,12 +509,9 @@ const Admin = () => {
                     <option value="Cancelled">Cancelled</option>
                   </select>
                 </div>
-
               </div>
             ))}
-
         </div>
-
       </div>
 
       <Footer />

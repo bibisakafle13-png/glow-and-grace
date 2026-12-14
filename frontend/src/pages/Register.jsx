@@ -4,6 +4,8 @@ import { Link, useNavigate } from "react-router-dom"
 import Navbar from "../components/Navbar"
 import Footer from "../components/Footer"
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000"
+
 const Register = () => {
   const navigate = useNavigate()
 
@@ -29,16 +31,13 @@ const Register = () => {
     setLoading(true)
 
     try {
-      const response = await fetch(
-        "https://glow-and-grace-api.onrender.com/api/auth/register",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(formData),
-        }
-      )
+      const response = await fetch(`${API_URL}/api/auth/register`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      })
 
       const data = await response.json()
 
@@ -47,13 +46,9 @@ const Register = () => {
       }
 
       localStorage.setItem("token", data.token)
-      localStorage.setItem(
-        "customer",
-        JSON.stringify(data.customer)
-      )
+      localStorage.setItem("customer", JSON.stringify(data.customer))
 
       navigate("/")
-
     } catch (error) {
       setError(error.message)
     } finally {
@@ -67,7 +62,6 @@ const Register = () => {
 
       <div className="min-h-screen bg-pink-50 flex items-center justify-center px-4 py-12">
         <div className="bg-white w-full max-w-md p-8 rounded-2xl shadow-sm">
-
           <h1 className="text-3xl font-bold text-pink-700 text-center mb-2">
             Create Account
           </h1>
@@ -83,7 +77,6 @@ const Register = () => {
           )}
 
           <form onSubmit={handleSubmit} className="space-y-5">
-
             <div>
               <label className="block text-gray-700 mb-2">
                 Full Name
@@ -137,7 +130,6 @@ const Register = () => {
             >
               {loading ? "Creating Account..." : "Register"}
             </button>
-
           </form>
 
           <p className="text-center text-gray-600 mt-6">
@@ -149,7 +141,6 @@ const Register = () => {
               Login
             </Link>
           </p>
-
         </div>
       </div>
 

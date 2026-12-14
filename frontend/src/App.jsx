@@ -14,6 +14,8 @@ import Login from "./pages/Login"
 import MyOrders from "./pages/MyOrders"
 import Profile from "./pages/Profile"
 import CategoryProducts from "./pages/CategoryProducts"
+import PaymentSuccess from "./pages/PaymentSuccess"
+import PaymentFailure from "./pages/PaymentFailure"
 
 import { CartProvider } from "./context/CartContext"
 import BackendTest from "./BackendTest"
@@ -42,6 +44,16 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/my-orders" element={<MyOrders />} />
           <Route path="/profile" element={<Profile />} />
+
+          {/* Payment Pages */}
+          <Route
+            path="/payment-success"
+            element={<PaymentSuccess />}
+          />
+          <Route
+            path="/payment-failure"
+            element={<PaymentFailure />}
+          />
 
           {/* Category Pages */}
           <Route
@@ -74,4 +86,3 @@ function App() {
 }
 
 export default App
-  

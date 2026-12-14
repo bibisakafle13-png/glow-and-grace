@@ -63,9 +63,32 @@ const orderSchema = new mongoose.Schema(
     },
 
     paymentMethod: {
-      type: String,
-      default: "Cash on Delivery",
-    },
+  type: String,
+  enum: ["Cash on Delivery", "eSewa"],
+  default: "Cash on Delivery",
+},
+
+paymentStatus: {
+  type: String,
+  enum: ["Pending", "Paid", "Failed", "Not Required"],
+  default: "Not Required",
+},
+
+transactionUuid: {
+  type: String,
+  unique: true,
+  sparse: true,
+},
+
+transactionCode: {
+  type: String,
+  default: "",
+},
+
+paymentReference: {
+  type: String,
+  default: "",
+},
 
     orderStatus: {
       type: String,

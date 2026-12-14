@@ -2,6 +2,8 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000"
+
 const Profile = () => {
   const navigate = useNavigate()
 
@@ -31,19 +33,20 @@ const Profile = () => {
     try {
       const token = localStorage.getItem("token")
 
-      const response = await fetch(
-        "https://glow-and-grace-api.onrender.com/api/auth/profile",
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({
-            name: customer.name,
-          }),
-        }
-      )
+      if (!token) {
+        throw new Error("Please log in first.")
+      }
+
+      const response = await fetch(`${API_URL}/api/auth/profile`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          name: customer.name,
+        }),
+      })
 
       const data = await response.json()
 
@@ -52,10 +55,7 @@ const Profile = () => {
       }
 
       setCustomer(data.customer)
-      localStorage.setItem(
-        "customer",
-        JSON.stringify(data.customer)
-      )
+      localStorage.setItem("customer", JSON.stringify(data.customer))
 
       setMessage("Profile updated successfully! 💗")
     } catch (error) {

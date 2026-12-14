@@ -4,6 +4,8 @@ import { Link, useNavigate } from "react-router-dom"
 import Navbar from "../components/Navbar"
 import Footer from "../components/Footer"
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000"
+
 const Login = () => {
   const navigate = useNavigate()
 
@@ -28,16 +30,13 @@ const Login = () => {
     setLoading(true)
 
     try {
-      const response = await fetch(
-        "https://glow-and-grace-api.onrender.com/api/auth/login",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(formData),
-        }
-      )
+      const response = await fetch(`${API_URL}/api/auth/login`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      })
 
       const data = await response.json()
 
@@ -46,13 +45,9 @@ const Login = () => {
       }
 
       localStorage.setItem("token", data.token)
-      localStorage.setItem(
-        "customer",
-        JSON.stringify(data.customer)
-      )
+      localStorage.setItem("customer", JSON.stringify(data.customer))
 
       navigate("/")
-
     } catch (error) {
       setError(error.message)
     } finally {
@@ -66,7 +61,6 @@ const Login = () => {
 
       <div className="min-h-screen bg-pink-50 flex items-center justify-center px-4 py-12">
         <div className="bg-white w-full max-w-md p-8 rounded-2xl shadow-sm">
-
           <h1 className="text-3xl font-bold text-pink-700 text-center mb-2">
             Welcome Back!
           </h1>
@@ -82,7 +76,6 @@ const Login = () => {
           )}
 
           <form onSubmit={handleSubmit} className="space-y-5">
-
             <div>
               <label className="block text-gray-700 mb-2">
                 Email Address
@@ -122,7 +115,6 @@ const Login = () => {
             >
               {loading ? "Logging In..." : "Login"}
             </button>
-
           </form>
 
           <p className="text-center text-gray-600 mt-6">
@@ -134,7 +126,6 @@ const Login = () => {
               Register
             </Link>
           </p>
-
         </div>
       </div>
 

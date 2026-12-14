@@ -1,6 +1,15 @@
 
 import { useEffect, useState } from "react"
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000"
+
+const formatPrice = (amount) => {
+  return `Rs. ${Number(amount || 0).toLocaleString("en-IN", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`
+}
+
 const MyOrders = () => {
   const [orders, setOrders] = useState([])
   const [loading, setLoading] = useState(true)
@@ -16,14 +25,11 @@ const MyOrders = () => {
           return
         }
 
-        const response = await fetch(
-          "https://glow-and-grace-api.onrender.com/api/orders/my-orders",
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        )
+        const response = await fetch(`${API_URL}/api/orders/my-orders`, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        })
 
         const data = await response.json()
 
@@ -43,7 +49,11 @@ const MyOrders = () => {
   }, [])
 
   if (loading) {
-    return <div className="p-10 text-center">Loading your orders...</div>
+    return (
+      <div className="p-10 text-center">
+        Loading your orders...
+      </div>
+    )
   }
 
   return (
@@ -74,6 +84,7 @@ const MyOrders = () => {
                   <h2 className="font-bold text-lg">
                     Order #{order._id}
                   </h2>
+
                   <p className="text-sm text-gray-500">
                     {new Date(order.createdAt).toLocaleDateString()}
                   </p>
@@ -85,7 +96,7 @@ const MyOrders = () => {
               </div>
 
               <div className="space-y-3">
-                {order.items.map((item, index) => (
+                {(order.items || []).map((item, index) => (
                   <div
                     key={index}
                     className="flex justify-between border-b pb-3 gap-4"
@@ -98,7 +109,9 @@ const MyOrders = () => {
                     </div>
 
                     <p className="font-semibold">
-                      ${(item.price * item.quantity).toFixed(2)}
+                      {formatPrice(
+                        Number(item.price) * Number(item.quantity)
+                      )}
                     </p>
                   </div>
                 ))}
@@ -106,7 +119,18 @@ const MyOrders = () => {
 
               <div className="flex justify-between mt-4 font-bold">
                 <span>Total</span>
-                <span>${order.totalAmount.toFixed(2)}</span>
+                <span className="text-pink-700">
+                  {formatPrice(order.totalAmount)}
+                </span>
+              </div>
+
+              <div className="mt-4 pt-3 border-t text-sm text-gray-600 space-y-1">
+                <p>
+                  Payment Method: {order.paymentMethod || "Cash on Delivery"}
+                </p>
+                <p>
+                  Payment Status: {order.paymentStatus || "Not Required"}
+                </p>
               </div>
             </div>
           ))}
