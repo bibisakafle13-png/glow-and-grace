@@ -58,12 +58,12 @@ const ProductDetails = () => {
 
             <div className="flex gap-4 items-center mb-8">
               <span className="text-3xl font-bold text-pink-600">
-                ${product.price}
+                Rs.{product.price}
               </span>
 
               {product.oldPrice && (
                 <span className="text-xl text-gray-400 line-through">
-                  ${product.oldPrice}
+                  Rs.{product.oldPrice}
                 </span>
               )}
             </div>

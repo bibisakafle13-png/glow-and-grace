@@ -45,12 +45,12 @@ const ProductCard = ({ product }) => {
 
         <div className="flex items-center gap-3 mt-3">
           <span className="text-xl font-bold text-pink-600">
-            ${product.price}
+            Rs. {product.price}
           </span>
 
           {product.oldPrice && (
             <span className="text-gray-400 line-through">
-              ${product.oldPrice}
+              Rs. {product.oldPrice}
             </span>
           )}
         </div>

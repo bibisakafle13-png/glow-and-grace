@@ -377,7 +377,7 @@ const Admin = () => {
 </p>
 
 <p className="text-pink-600 font-medium">
-  ${product.price}
+  Rs. {product.price}
 </p>
 
 <p className="text-sm text-gray-600">
@@ -481,7 +481,7 @@ const Admin = () => {
                     </span>
 
                     <span>
-                      ${(item.price * item.quantity).toFixed(2)}
+                      Rs. {(item.price * item.quantity).toFixed(2)}
                     </span>
                   </div>
                 ))}
@@ -490,7 +490,7 @@ const Admin = () => {
                   <span>Total Amount</span>
 
                   <span>
-                    ${Number(order.totalAmount).toFixed(2)}
+                    Rs. {Number(order.totalAmount).toFixed(2)}
                   </span>
                 </div>
 
