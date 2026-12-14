@@ -1,4 +1,3 @@
-
 import Navbar from "../components/Navbar"
 import Footer from "../components/Footer"
 import { useCart } from "../context/CartContext"
@@ -29,10 +28,33 @@ const Cart = () => {
           </h1>
 
           {cartItems.length === 0 ? (
-            <p className="text-gray-600 text-lg">
-              Your cart is empty. Start shopping!
-            </p>
+
+            // Empty Cart Section
+            <div className="bg-white rounded-2xl shadow-sm p-12 text-center">
+              <div className="text-7xl mb-6">
+                🛍️
+              </div>
+
+              <h2 className="text-3xl font-bold text-gray-800 mb-4">
+                Your Cart is Empty!
+              </h2>
+
+              <p className="text-gray-500 text-lg mb-8">
+                Looks like you haven't added any beauty favorites yet.
+                Let's find something special for you!
+              </p>
+
+              <Link
+                to="/shop"
+                className="inline-block bg-pink-600 text-white px-10 py-3 rounded-full font-semibold hover:bg-pink-700 transition"
+              >
+                Continue Shopping
+              </Link>
+            </div>
+
           ) : (
+
+            // Cart Products Section
             <div className="bg-white rounded-2xl p-6 shadow-sm">
 
               {cartItems.map((item) => (
@@ -46,7 +68,7 @@ const Cart = () => {
                     </h2>
 
                     <p className="text-gray-500">
-                      ${item.price} each
+                      Rs. {item.price} each
                     </p>
                   </div>
 
@@ -73,7 +95,7 @@ const Cart = () => {
                   </div>
 
                   <p className="font-semibold">
-                    ${(item.price * item.quantity).toFixed(2)}
+                    Rs. {(item.price * item.quantity).toFixed(2)}
                   </p>
 
                   <button
@@ -86,31 +108,27 @@ const Cart = () => {
                 </div>
               ))}
 
-              
-<div className="text-right mt-6">
-  <h2 className="text-2xl font-bold">
-    Total: ${total.toFixed(2)}
-  </h2>
+              <div className="text-right mt-6">
+                <h2 className="text-2xl font-bold">
+                  Total: Rs. {total.toFixed(2)}
+                </h2>
 
-  <Link
-    to="/checkout"
-    className="inline-block mt-5 bg-pink-600 text-white px-8 py-3 rounded-full hover:bg-pink-700 transition"
-  >
-    Proceed to Checkout
-  </Link>
-</div>
- 
+                <Link
+                  to="/checkout"
+                  className="inline-block mt-5 bg-pink-600 text-white px-8 py-3 rounded-full hover:bg-pink-700 transition"
+                >
+                  Proceed to Checkout
+                </Link>
+              </div>
 
-
-<div className="mt-8">
-  <Link
-    to="/shop"
-    className="inline-block bg-pink-100 text-pink-700 px-8 py-3 rounded-full font-semibold hover:bg-pink-200 transition"
-  >
-    ← Continue Shopping
-  </Link>
-</div>
-
+              <div className="mt-8">
+                <Link
+                  to="/shop"
+                  className="inline-block bg-pink-100 text-pink-700 px-8 py-3 rounded-full font-semibold hover:bg-pink-200 transition"
+                >
+                  ← Continue Shopping
+                </Link>
+              </div>
 
             </div>
           )}
